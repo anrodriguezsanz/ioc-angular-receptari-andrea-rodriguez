@@ -1,0 +1,16 @@
+.pagina-login {
+  padding: 40px;
+  max-width: 480px;
+
+  h2 {
+    margin-top: 0;
+    color: #2a362c;
+    font-weight: 400;
+  }
+}
+
+@media (max-width: 600px) {
+  .pagina-login {
+    padding: 20px;
+  }
+}

@@ -1,0 +1,60 @@
+.capcalera-app {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 40px;
+  border-bottom: 1px solid rgba(42, 54, 44, 0.15);
+}
+
+.nom-app {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 400;
+
+  a {
+    color: #2a362c;
+    text-decoration: none;
+  }
+}
+
+.nav-principal ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-principal a {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 3px;
+  color: #2a362c;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+
+  &:hover {
+    background-color: rgba(74, 93, 78, 0.08);
+  }
+
+  &.actiu {
+    font-weight: 700;
+    border-bottom-color: #2a5d34;
+    background-color: rgba(74, 93, 78, 0.12);
+  }
+}
+
+main:focus {
+  outline: none;
+}
+
+@media (max-width: 600px) {
+  .capcalera-app {
+    padding: 12px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

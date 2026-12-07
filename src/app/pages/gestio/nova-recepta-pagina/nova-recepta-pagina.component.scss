@@ -1,0 +1,16 @@
+.pagina-gestio {
+  padding: 40px;
+  max-width: 960px;
+
+  h2 {
+    margin-top: 0;
+    color: #2a362c;
+    font-weight: 400;
+  }
+}
+
+@media (max-width: 600px) {
+  .pagina-gestio {
+    padding: 20px;
+  }
+}

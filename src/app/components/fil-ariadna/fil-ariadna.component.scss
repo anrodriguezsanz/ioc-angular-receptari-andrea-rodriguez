@@ -1,0 +1,33 @@
+.fil-ariadna {
+  padding: 12px 40px 0;
+  font-size: 0.9rem;
+}
+
+ol {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+li + li::before {
+  content: '/';
+  margin: 0 8px;
+  color: #595959;
+}
+
+a {
+  color: #2a5d34;
+}
+
+span[aria-current='page'] {
+  color: #2c302e;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .fil-ariadna {
+    padding: 10px 20px 0;
+  }
+}

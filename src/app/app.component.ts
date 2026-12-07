@@ -1,13 +1,29 @@
-import { Component } from '@angular/core';
-import { ReceptaLlistaComponent } from './components/recepta-llista/recepta-llista.component';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { FilAriadnaComponent } from './components/fil-ariadna/fil-ariadna.component';
+
+interface EnllacNavegacio {
+  ruta: string;
+  etiqueta: string;
+}
 
 @Component({
   selector: 'app-root',
-  imports: [ReceptaLlistaComponent],
-  template: `<app-recepta-llista></app-recepta-llista>`,
-  styleUrl: './app.component.scss'
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, FilAriadnaComponent],
+  templateUrl: './app.component.html',
+  styleUrl: './app.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class App {
-  title = 'ioc-angular-receptari';
-}
+  readonly enllacos: EnllacNavegacio[] = [
+    { ruta: '/inici', etiqueta: 'Inici' },
+    { ruta: '/receptes', etiqueta: 'Receptes' },
+    { ruta: '/gestio', etiqueta: 'Gestió' },
+    { ruta: '/login', etiqueta: 'Accés' }
+  ];
 
+  saltarAlContingut(event: Event, contingut: HTMLElement): void {
+    event.preventDefault();
+    contingut.focus();
+  }
+}

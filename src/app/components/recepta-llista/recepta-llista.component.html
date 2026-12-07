@@ -1,32 +1,8 @@
-<a href="#contingut-principal" class="skip-link">Saltar al contingut principal</a>
-
-<div class="main-container" id="contingut-principal">
+<div class="main-container">
   <header class="capcalera-principal">
-    <h1>The Recipe Archive</h1>
-    <button
-      type="button"
-      class="btn-nova-recepta"
-      (click)="mostrarFormulariAlta.set(!mostrarFormulariAlta())">
-      @if (mostrarFormulariAlta()) {
-        Tancar formulari
-      } @else {
-        + Nova recepta
-      }
-    </button>
+    <h2>Receptes</h2>
+    <a routerLink="/gestio/nova" class="btn-nova-recepta">+ Nova recepta</a>
   </header>
-
-  @if (mostrarFormulariAlta()) {
-    <app-nova-recepta
-      (receptaCreada)="onReceptaCreada($event)"
-      (cancellar)="mostrarFormulariAlta.set(false)">
-    </app-nova-recepta>
-  }
-
-  @if (missatgeExit()) {
-    <div class="banner-exit" role="status" aria-live="polite">
-      {{ missatgeExit() }}
-    </div>
-  }
 
   <app-filtres (canviFiltres)="aplicarFiltres($event)"></app-filtres>
 

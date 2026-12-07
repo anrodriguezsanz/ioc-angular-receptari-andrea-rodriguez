@@ -1,0 +1,19 @@
+.pagina-detall {
+  padding: 40px;
+
+  h2 {
+    margin-top: 0;
+    color: #2a362c;
+    font-weight: 400;
+  }
+
+  a {
+    color: #2a5d34;
+  }
+}
+
+@media (max-width: 600px) {
+  .pagina-detall {
+    padding: 20px;
+  }
+}
