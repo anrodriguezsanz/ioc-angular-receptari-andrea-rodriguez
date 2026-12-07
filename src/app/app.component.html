@@ -15,6 +15,12 @@
         </li>
       }
     </ul>
+    @if (authService.usuari(); as usuari) {
+      <div class="sessio-usuari">
+        <span>{{ usuari.nom }}</span>
+        <button type="button" class="btn-tancar-sessio" (click)="tancarSessio()">Tancar sessió</button>
+      </div>
+    }
   </nav>
 </header>
 

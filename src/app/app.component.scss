@@ -19,6 +19,35 @@
   }
 }
 
+.nav-principal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.sessio-usuari {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: #4a5d4e;
+}
+
+.btn-tancar-sessio {
+  padding: 6px 12px;
+  border: 1px solid #2a362c;
+  border-radius: 3px;
+  background: transparent;
+  color: #2a362c;
+  font-family: inherit;
+  cursor: pointer;
+
+  &:hover {
+    background-color: rgba(74, 93, 78, 0.12);
+  }
+}
+
 .nav-principal ul {
   display: flex;
   flex-wrap: wrap;

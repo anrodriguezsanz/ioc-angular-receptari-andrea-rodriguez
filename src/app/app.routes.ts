@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { IniciComponent } from './pages/inici/inici.component';
 import { ReceptaLlistaComponent } from './components/recepta-llista/recepta-llista.component';
+import { authGuard } from './guards/auth.guard';
 
 const NOM_APP = 'The Recipe Archive';
 
@@ -41,6 +42,7 @@ export const routes: Routes = [
   },
   {
     path: 'gestio',
+    canActivate: [authGuard],
     loadChildren: () => import('./pages/gestio/gestio.routes').then((m) => m.GESTIO_ROUTES),
     data: { breadcrumb: 'Gestió' }
   },

@@ -1,4 +1,53 @@
 <section class="pagina-login">
   <h2>Accés</h2>
-  <p>Inicia sessió per entrar a la zona de gestió de receptes.</p>
+
+  @if (authService.usuari(); as usuari) {
+    <p>Has iniciat sessió com a <strong>{{ usuari.nom }}</strong>.</p>
+    <div class="accions-login">
+      <a routerLink="/gestio" class="btn-principal">Anar a Gestió</a>
+      <button type="button" class="btn-secundari" (click)="tancarSessio()">Tancar sessió</button>
+    </div>
+  } @else {
+    @if (returnUrl) {
+      <p class="avis-acces" role="status">
+        Cal iniciar sessió per accedir a <strong>{{ returnUrl }}</strong>.
+      </p>
+    } @else {
+      <p>Inicia sessió per entrar a la zona de gestió de receptes.</p>
+    }
+
+    <form class="formulari-login" [formGroup]="formulariLogin" (ngSubmit)="iniciarSessio()" novalidate>
+      <div class="camp">
+        <label for="loginUsuari">Usuari</label>
+        <input
+          id="loginUsuari"
+          type="text"
+          formControlName="usuari"
+          autocomplete="username"
+          [attr.aria-invalid]="formulariLogin.controls.usuari.invalid && formulariLogin.controls.usuari.touched">
+        @if (formulariLogin.controls.usuari.invalid && formulariLogin.controls.usuari.touched) {
+          <span class="error-camp">Cal indicar l'usuari.</span>
+        }
+      </div>
+
+      <div class="camp">
+        <label for="loginContrasenya">Contrasenya</label>
+        <input
+          id="loginContrasenya"
+          type="password"
+          formControlName="contrasenya"
+          autocomplete="current-password"
+          [attr.aria-invalid]="formulariLogin.controls.contrasenya.invalid && formulariLogin.controls.contrasenya.touched">
+        @if (formulariLogin.controls.contrasenya.invalid && formulariLogin.controls.contrasenya.touched) {
+          <span class="error-camp">Cal indicar la contrasenya.</span>
+        }
+      </div>
+
+      @if (errorCredencials()) {
+        <p class="banner-error" role="alert">{{ errorCredencials() }}</p>
+      }
+
+      <button type="submit" class="btn-principal">Iniciar sessió</button>
+    </form>
+  }
 </section>

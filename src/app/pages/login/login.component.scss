@@ -9,6 +9,95 @@
   }
 }
 
+.avis-acces {
+  padding: 10px 14px;
+  background-color: #eef7f0;
+  border: 1px solid rgba(42, 93, 52, 0.25);
+  border-radius: 3px;
+}
+
+.formulari-login {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  background: #fafafa;
+  border: 1px solid rgba(42, 54, 44, 0.2);
+  border-radius: 4px;
+}
+
+.camp {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #2a362c;
+  }
+
+  input {
+    padding: 8px 10px;
+    border: 1px solid #c8d0c9;
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 0.95rem;
+
+    &[aria-invalid='true'] {
+      border-color: #8a1f11;
+    }
+  }
+}
+
+.error-camp {
+  color: #8a1f11;
+  font-size: 0.85rem;
+}
+
+.banner-error {
+  margin: 0;
+  padding: 10px 14px;
+  background-color: #fff2ef;
+  border: 1px solid #8a1f11;
+  color: #8a1f11;
+  border-radius: 3px;
+}
+
+.accions-login {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-principal,
+.btn-secundari {
+  padding: 8px 16px;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-principal {
+  background: #2a362c;
+  color: #fff;
+  border: 1px solid #2a362c;
+  align-self: flex-start;
+
+  &:hover {
+    background: #4a5d4e;
+  }
+}
+
+.btn-secundari {
+  background: transparent;
+  color: #2a362c;
+  border: 1px solid #2a362c;
+}
+
 @media (max-width: 600px) {
   .pagina-login {
     padding: 20px;
