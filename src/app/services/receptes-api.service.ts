@@ -89,10 +89,8 @@ export class ReceptesApiService {
     this.carregant.set(true);
     this.error.set(null);
 
-    const seguentId = this.receptes().reduce((max, r) => Math.max(max, r.id), 0) + 1;
-    const cosPeticio: ReceptaApi = {
+    const cosPeticio: NovaReceptaPayload & Pick<ReceptaApi, 'dataCreacio'> = {
       ...novaRecepta,
-      id: seguentId,
       dataCreacio: new Date().toISOString()
     };
 
@@ -107,6 +105,12 @@ export class ReceptesApiService {
       }),
       finalize(() => this.carregant.set(false))
     );
+  }
+
+  obtenirReceptaPerId(id: string): Observable<Recepta> {
+    return this.http
+      .get<ReceptaApi>(`${this.endpointUrl}/${encodeURIComponent(id)}`)
+      .pipe(map((respostaApi) => adaptarReceptaApiAModel(respostaApi)));
   }
 
   comprovarTermeTeResultats(terme: string): Observable<boolean> {

@@ -1,8 +1,8 @@
-import { Component, EventEmitter, OnInit, Output, inject, signal } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { debounceTime, distinctUntilChanged, filter, map } from 'rxjs';
-import { ReceptesApiService } from '../../services/receptes-api.service';
+import { CriterisCerca, ReceptesApiService } from '../../services/receptes-api.service';
 import { termeCercaValidValidator, termeExistentApiValidator } from '../../validators/cerca.validators';
 
 const STORAGE_KEY_HISTORIAL = 'recipe_archive_historial_cerques';
@@ -19,7 +19,17 @@ export class FiltresComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly receptesService = inject(ReceptesApiService);
 
-  @Output() canviFiltres = new EventEmitter<{ text: string; categoria: string }>();
+  @Output() canviFiltres = new EventEmitter<CriterisCerca>();
+
+  @Input() set criteris(valor: CriterisCerca) {
+    const actual = this.filtresForm.getRawValue();
+    if (valor.text !== actual.textCerca.trim() || valor.categoria !== actual.categoriaSeleccionada) {
+      this.filtresForm.patchValue({
+        textCerca: valor.text,
+        categoriaSeleccionada: valor.categoria
+      });
+    }
+  }
 
   readonly historialCerques = signal<string[]>(this.carregarHistorial());
   private ultimTextAutoDesat = '';

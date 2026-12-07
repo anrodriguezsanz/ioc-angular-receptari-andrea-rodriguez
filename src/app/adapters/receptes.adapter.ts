@@ -25,7 +25,6 @@ function normalitzarData(valor: string | undefined): Date {
 }
 
 export function adaptarReceptaApiAModel(api: ReceptaApi): Recepta {
-  const idNum = typeof api.id === 'number' ? api.id : Number(String(api.id).trim());
   const titolNet = (api.titol ?? '').trim() || 'Recepta sense títol';
   const descripcioNet = (api.descripcio ?? '').trim() || 'Sense descripció disponible.';
 
@@ -38,7 +37,7 @@ export function adaptarReceptaApiAModel(api: ReceptaApi): Recepta {
     : [];
 
   return {
-    id: Number.isFinite(idNum) ? idNum : 0,
+    id: String(api.id ?? '').trim(),
     titol: titolNet,
     descripcio: descripcioNet,
     categoria: normalitzarCategoria(api.categoria),

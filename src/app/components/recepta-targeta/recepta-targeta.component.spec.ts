@@ -12,7 +12,7 @@ describe('ReceptaTargeta', () => {
 
     fixture = TestBed.createComponent(ReceptaTargetaComponent);
     fixture.componentRef.setInput('recepta', {
-      id: 1,
+      id: '1',
       titol: 'Truita de patates',
       descripcio: 'Recepta tradicional',
       categoria: 'Sopar',

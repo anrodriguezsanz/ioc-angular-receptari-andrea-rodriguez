@@ -16,7 +16,7 @@ describe('ReceptaAdapter', () => {
 
     const resultat = adaptarReceptaApiAModel(apiMock);
 
-    expect(resultat.id).toBe(7);
+    expect(resultat.id).toBe('7');
     expect(resultat.titol).toBe('Paella valenciana');
     expect(resultat.descripcio).toBe('Arròs tradicional amb pollastre i conill');
     expect(resultat.categoria).toBe('Dinar');
@@ -40,7 +40,7 @@ describe('ReceptaAdapter', () => {
 
     const resultat = adaptarReceptaApiAModel(apiInvalida);
 
-    expect(resultat.id).toBe(0);
+    expect(resultat.id).toBe('no-num');
     expect(resultat.titol).toBe('Recepta sense títol');
     expect(resultat.descripcio).toBe('Sense descripció disponible.');
     expect(resultat.categoria).toBe('Dinar');

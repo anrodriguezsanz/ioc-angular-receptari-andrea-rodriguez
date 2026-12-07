@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { NovaReceptaComponent } from '../../../components/nova-recepta/nova-recepta.component';
-import { ReceptesApiService } from '../../../services/receptes-api.service';
+import { Recepta } from '../../../models/recepta.model';
 
 @Component({
   selector: 'app-nova-recepta-pagina',
@@ -10,14 +10,11 @@ import { ReceptesApiService } from '../../../services/receptes-api.service';
   styleUrl: './nova-recepta-pagina.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class NovaReceptaPaginaComponent implements OnInit {
+export class NovaReceptaPaginaComponent {
   private readonly router = inject(Router);
-  private readonly receptesService = inject(ReceptesApiService);
 
-  ngOnInit(): void {
-    if (this.receptesService.receptes().length === 0) {
-      this.receptesService.cercarReceptes();
-    }
+  veureReceptaCreada(recepta: Recepta): void {
+    this.router.navigate(['/receptes', recepta.id]);
   }
 
   tornarAlLlistat(): void {

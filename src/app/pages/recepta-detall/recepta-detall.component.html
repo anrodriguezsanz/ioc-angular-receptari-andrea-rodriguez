@@ -1,4 +1,70 @@
 <section class="pagina-detall">
-  <h2>Recepta #{{ id }}</h2>
-  <a routerLink="/receptes">← Tornar al llistat</a>
+  <a routerLink="/receptes" [queryParams]="filtresLlistat" class="enllac-tornar">← Tornar al llistat</a>
+
+  @if (carregant()) {
+    <p class="estat-carrega" role="status" aria-live="polite">Carregant recepta...</p>
+  } @else if (error()) {
+    <p class="banner-error" role="alert">{{ error() }}</p>
+  } @else if (recepta(); as recepta) {
+    <article class="detall-recepta">
+      <header class="capcalera-detall">
+        <h2>{{ recepta.titol }}</h2>
+        <app-etiqueta-categoria [categoria]="recepta.categoria" />
+      </header>
+
+      <nav class="pestanyes" aria-label="Seccions de la recepta">
+        <ul>
+          @for (pestanya of pestanyes; track pestanya.id) {
+            <li>
+              <a
+                [routerLink]="[]"
+                [queryParams]="{ tab: pestanya.id }"
+                replaceUrl
+                [class.activa]="pestanya.id === pestanyaActiva()"
+                [attr.aria-current]="pestanya.id === pestanyaActiva() ? 'page' : null">
+                {{ pestanya.etiqueta }}
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <div class="contingut-pestanya">
+        @if (pestanyaActiva() === 'ingredients') {
+          <h3>Ingredients</h3>
+          @if (recepta.ingredients.length > 0) {
+            <ul>
+              @for (ingredient of recepta.ingredients; track $index) {
+                <li>{{ ingredient }}</li>
+              }
+            </ul>
+          } @else {
+            <p class="missatge-buit">Aquesta recepta no té ingredients registrats.</p>
+          }
+        } @else if (pestanyaActiva() === 'passos') {
+          <h3>Passos</h3>
+          @if (recepta.passes.length > 0) {
+            <ol>
+              @for (pas of recepta.passes; track $index) {
+                <li>{{ pas }}</li>
+              }
+            </ol>
+          } @else {
+            <p class="missatge-buit">Aquesta recepta no té passos registrats.</p>
+          }
+        } @else {
+          <h3>Informació</h3>
+          <p class="descripcio">{{ recepta.descripcio }}</p>
+          <dl class="dades-recepta">
+            <dt>Temps de preparació</dt>
+            <dd>{{ recepta.tempsPreparacio }} min</dd>
+            <dt>Data de creació</dt>
+            <dd>{{ recepta.dataCreacio | date: 'dd/MM/yyyy' }}</dd>
+            <dt>Destacada</dt>
+            <dd>{{ recepta.destacada ? 'Sí' : 'No' }}</dd>
+          </dl>
+        }
+      </div>
+    </article>
+  }
 </section>

@@ -91,11 +91,11 @@ describe('ReceptesApiService', () => {
     expect(req.request.method).toBe('POST');
     req.flush({
       ...req.request.body,
-      id: 11
+      id: '11'
     });
 
     expect(titolCreat).toBe('Crema catalana');
     expect(service.receptes().length).toBe(1);
-    expect(service.receptes()[0].id).toBe(11);
+    expect(service.receptes()[0].id).toBe('11');
   });
 });

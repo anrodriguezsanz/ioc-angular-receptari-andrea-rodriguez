@@ -2,7 +2,7 @@ import { Recepta } from './recepta.model';
 
 export const RECEPTES_MOCK: Recepta[] = [
   {
-    id: 1,
+    id: '1',
     titol: 'Truita de patates',
     descripcio: 'Truita amb ceba i patates confitades.',
     categoria: 'Dinar',
@@ -13,7 +13,7 @@ export const RECEPTES_MOCK: Recepta[] = [
     passes: ['Tallar i confitar les patates i la ceba.', 'Batre els ous i barrejar-ho tot.', 'Quallar la truita per tots dos costats.']
   },
   {
-    id: 2,
+    id: '2',
     titol: 'Torrada d\'alvocat',
     descripcio: 'Pa rústic, alvocat aixafat i un toc de llimona.',
     categoria: 'Esmorzar',
@@ -24,7 +24,7 @@ export const RECEPTES_MOCK: Recepta[] = [
     passes: ['Torrar el pa.', 'Aixafar l\'alvocat amb llimona, sal i pebre.', 'Estendre sobre la torrada i afegir oli.']
   },
   {
-    id: 3,
+    id: '3',
     titol: 'Radiatori a la bolonyesa',
     descripcio: 'Pasta amb tomàquet, carn picada, sofregit de verdura i formatge ratllat.',
     categoria: 'Dinar',
@@ -35,7 +35,7 @@ export const RECEPTES_MOCK: Recepta[] = [
     passes: ['Bullir la pasta.', 'Fer el sofregit de verdures i afegir la carn.', 'Barrejar amb el tomàquet, ajuntar amb la pasta i gratinar.']
   },
   {
-    id: 4,
+    id: '4',
     titol: 'Amanida d\'alfàbrega i cireres',
     descripcio: 'Amanida d\'alfàbrega, cireres, formatge fresc i pistatxo',
     categoria: 'Sopar',
@@ -45,7 +45,7 @@ export const RECEPTES_MOCK: Recepta[] = [
     passes: ['Netejar l\'alfàbrega i picar les cireres (sense pinyol).', 'Disposar-ho al plat amb el formatge fresc.', 'Amanir amb pistatxos picats, oli i vinagre.']
   },
   {
-    id: 5,
+    id: '5',
     titol: 'Cheesecake al forn',
     descripcio: 'Pastís de formatge amb base de galeta.',
     categoria: 'Postres',
@@ -56,7 +56,7 @@ export const RECEPTES_MOCK: Recepta[] = [
     passes: ['Triturar galetes i barrejar amb mantega per fer la base.', 'Batre el formatge, sucre i ous.', 'Abocar al motlle i coure al forn.']
   },
   {
-    id: 6,
+    id: '6',
     titol: 'Salmó a la planxa',
     descripcio: 'Llom de salmó daurat amb espàrrecs.',
     categoria: 'Sopar',
@@ -66,7 +66,7 @@ export const RECEPTES_MOCK: Recepta[] = [
     passes: ['Escalfar la planxa amb una mica d\'oli.', 'Coure el salmó i els espàrrecs fins que estiguin daurats.', 'Servir calent.']
   },
   {
-    id: 7,
+    id: '7',
     titol: 'Pancakes de civada',
     descripcio: 'Pancakes amb xocolata desfeta.',
     categoria: 'Esmorzar',
@@ -77,7 +77,7 @@ export const RECEPTES_MOCK: Recepta[] = [
     passes: ['Barrejar la civada, l\'ou i la llet.', 'Coure porcions en una paella antiadherent.', 'Fondre la xocolata i abocar per damunt.']
   },
   {
-    id: 8,
+    id: '8',
     titol: 'Crema de carbassa',
     descripcio: 'Crema de carabassa i ceba al forn, amb mango i formatge de cabra.',
     categoria: 'Sopar',
@@ -87,7 +87,7 @@ export const RECEPTES_MOCK: Recepta[] = [
     passes: ['Coure la carbassa i la ceba.', 'Triturar amb el brou i una mica de mango.', 'Servir amb bocins de formatge de cabra per damunt.']
   },
   {
-    id: 9,
+    id: '9',
     titol: 'Brownie de xocolata',
     descripcio: 'Brownie de xocolata negra amb trossets d\'anacards.',
     categoria: 'Postres',
@@ -98,7 +98,7 @@ export const RECEPTES_MOCK: Recepta[] = [
     passes: ['Fondre la xocolata amb la mantega.', 'Afegir sucre, ous i farina, remenant bé.', 'Afegir anacards i coure al forn.']
   },
   {
-    id: 10,
+    id: '10',
     titol: 'Arròs negre',
     descripcio: 'Arròs de gambes amb tinta de calamar i allioli.',
     categoria: 'Dinar',

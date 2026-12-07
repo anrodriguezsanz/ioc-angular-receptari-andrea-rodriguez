@@ -1,7 +1,7 @@
 export type CategoriaRecepta = 'Esmorzar' | 'Dinar' | 'Sopar' | 'Postres';
 
 export interface Recepta {
-  id: number;
+  id: string;
   titol: string;
   descripcio: string;
   categoria: CategoriaRecepta;
