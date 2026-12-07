@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { IniciComponent } from './pages/inici/inici.component';
-import { ReceptaLlistaComponent } from './components/recepta-llista/recepta-llista.component';
+import { ReceptaLlistaComponent } from './pages/recepta-llista/recepta-llista.component';
 import { authGuard } from './guards/auth.guard';
 
 const NOM_APP = 'The Recipe Archive';

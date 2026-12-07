@@ -3,13 +3,13 @@
 ## Fitxers implicats
 * **Model API:** `src/app/models/recepta-api.model.ts`
 * **Model intern:** `src/app/models/recepta.model.ts`
-* **Adaptador:** `src/app/adapters/recepta.adapter.ts`
+* **Adaptador:** `src/app/adapters/receptes.adapter.ts`
 
 ## Taula de mapatge API -> Model intern
 
 | Camp API (`ReceptaApi`) | Camp model intern (`Recepta`) | Transformació / Normalització aplicada |
 | :--- | :--- | :--- |
-| `id` (`number \| string`) | `id` (`number`) | Conversió numèrica segura (`Number(...)`) amb comprovació `Number.isFinite`. |
+| `id` (`number \| string`) | `id` (`string`) | Conversió a text amb `String(...)` i `.trim()` (json-server 1.x genera ids de text). |
 | `titol` (`string`) | `titol` (`string`) | Neteja d'espais amb `.trim()` i valor per defecte si queda buit. |
 | `descripcio` (`string`) | `descripcio` (`string`) | Neteja d'espais amb `.trim()` i text per defecte si falta o està buit. |
 | `categoria` (`string`) | `categoria` (`CategoriaRecepta`) | `.trim()` i normalització cap a una categoria vàlida (`Esmorzar`, `Dinar`, `Sopar`, `Postres`). |

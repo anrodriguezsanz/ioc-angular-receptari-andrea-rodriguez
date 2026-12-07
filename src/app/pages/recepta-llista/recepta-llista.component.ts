@@ -4,8 +4,8 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { Recepta } from '../../models/recepta.model';
 import { CriterisCerca, ReceptesApiService } from '../../services/receptes-api.service';
-import { ReceptaTargetaComponent } from '../recepta-targeta/recepta-targeta.component';
-import { FiltresComponent } from '../filtres/filtres.component';
+import { ReceptaTargetaComponent } from '../../components/recepta-targeta/recepta-targeta.component';
+import { FiltresComponent } from '../../components/filtres/filtres.component';
 
 @Component({
   selector: 'app-recepta-llista',
