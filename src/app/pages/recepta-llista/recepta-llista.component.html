@@ -15,24 +15,36 @@
     </div>
   }
 
-  @if (receptesService.carregant()) {
+  @defer (when !receptesService.carregant()) {
+    @if (receptesService.carregant()) {
+      <p class="estat-carrega" role="status" aria-live="polite">
+        Carregant receptes...
+      </p>
+    } @else {
+      <p class="comptador-resultats" role="status" aria-live="polite">
+        Mostrant <strong>{{ receptesService.receptes().length }}</strong> receptes
+      </p>
+
+      @if (receptesService.receptes().length > 0) {
+        <cdk-virtual-scroll-viewport
+          class="llista-virtual"
+          [itemSize]="alcadaFila"
+          role="region"
+          aria-label="Resultats de la cerca">
+          <div *cdkVirtualFor="let item of receptesService.receptes(); trackBy: perId" class="fila-recepta">
+            <app-recepta-targeta
+              [recepta]="item"
+              (seleccionar)="veureDetall($event)">
+            </app-recepta-targeta>
+          </div>
+        </cdk-virtual-scroll-viewport>
+      } @else {
+        <p class="missatge-buit" role="alert">No s'ha trobat cap recepta.</p>
+      }
+    }
+  } @placeholder {
     <p class="estat-carrega" role="status" aria-live="polite">
       Carregant receptes...
     </p>
-  } @else {
-    <p class="comptador-resultats" role="status" aria-live="polite">
-      Mostrant <strong>{{ receptesService.receptes().length }}</strong> receptes
-    </p>
-
-    <div class="grid-receptes">
-      @for (item of receptesService.receptes(); track item.id) {
-        <app-recepta-targeta
-          [recepta]="item"
-          (seleccionar)="veureDetall($event)">
-        </app-recepta-targeta>
-      } @empty {
-        <p class="missatge-buit" role="alert">No s'ha trobat cap recepta.</p>
-      }
-    </div>
   }
 </div>

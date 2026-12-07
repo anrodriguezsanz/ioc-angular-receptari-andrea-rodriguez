@@ -77,16 +77,22 @@
   margin: 0;
 }
 
-.grid-receptes { 
-  display: grid; 
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
-  gap: 20px; 
+.llista-virtual {
+  height: min(70vh, 720px);
+  min-height: 320px;
+  border: 1px solid rgba(42, 54, 44, 0.15);
+  border-radius: 4px;
+}
+
+.fila-recepta {
+  height: 176px;
+  padding: 8px 12px;
+  box-sizing: border-box;
 }
 
 .missatge-buit {
   color: #595959;
   font-style: italic;
-  grid-column: 1 / -1;
 }
 
 @media (max-width: 900px) {

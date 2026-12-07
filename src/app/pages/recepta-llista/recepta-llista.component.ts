@@ -1,5 +1,6 @@
-import { Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { CdkFixedSizeVirtualScroll, CdkVirtualForOf, CdkVirtualScrollViewport } from '@angular/cdk/scrolling';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { Recepta } from '../../models/recepta.model';
@@ -10,9 +11,17 @@ import { FiltresComponent } from '../../components/filtres/filtres.component';
 @Component({
   selector: 'app-recepta-llista',
   standalone: true,
-  imports: [RouterLink, ReceptaTargetaComponent, FiltresComponent],
+  imports: [
+    RouterLink,
+    FiltresComponent,
+    ReceptaTargetaComponent,
+    CdkVirtualScrollViewport,
+    CdkFixedSizeVirtualScroll,
+    CdkVirtualForOf
+  ],
   templateUrl: './recepta-llista.component.html',
-  styleUrl: './recepta-llista.component.scss'
+  styleUrl: './recepta-llista.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ReceptaLlistaComponent {
   readonly receptesService = inject(ReceptesApiService);
@@ -20,6 +29,8 @@ export class ReceptaLlistaComponent {
   private readonly router = inject(Router);
 
   readonly criteris = signal<CriterisCerca>({ text: '', categoria: '' });
+  readonly alcadaFila = 176;
+  readonly perId = (_index: number, recepta: Recepta): string => recepta.id;
 
   constructor() {
     this.route.queryParamMap

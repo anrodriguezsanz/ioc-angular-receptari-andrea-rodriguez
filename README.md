@@ -1,55 +1,44 @@
-# The Recipe Archive — EAC3 (Serveis, API REST i Formularis Reactius)
+# The Recipe Archive — EAC4
 
-Aplicació web desenvolupada amb **Angular 22** per gestionar, cercar i crear receptes connectades a una API REST local simulada amb `json-server`.
+Aplicació Angular per consultar, filtrar i crear receptes amb una API local (`json-server`).
 
-## Requisits previs
+Repositori: https://github.com/anrodriguezsanz/ioc-angular-receptari-andrea-rodriguez (branca `ra4-navegacio`)
 
-- **Node.js** (v20 o superior) i **npm**
-- **Angular CLI** (`@angular/cli`)
+**Versions:** Node.js 24.21.0 · npm 11.19.0 · Angular i Angular CLI 22.2.1 · Angular CDK 22.3.2 · TypeScript 6.0.3
 
-## Instal·lació i execució
-
-1. **Instal·lar les dependències del projecte:**
+## Comandes
 
 ```bash
-npm install
+npm install    # dependències
+npm run api    # API a http://localhost:3000
+ng serve       # app a http://localhost:4200
+ng build       # build de producció
 ```
 
-2. **Arrencar l'API REST simulada (`json-server` al port 3000):**
+## Mapa de rutes
 
-```bash
-npm run api
-```
+| Ruta | Component | Tipus |
+| :--- | :--- | :--- |
+| `/inici` | `IniciComponent` | Pàgina d'inici |
+| `/receptes` | `ReceptaLlistaComponent` | Catàleg amb filtres a la URL (`?text=&categoria=`) |
+| `/receptes/:id` | `ReceptaDetallComponent` | Detall lazy amb pestanyes (`?tab=`) |
+| `/login` | `LoginComponent` | Accés, lazy |
+| `/gestio/nova` | `NovaReceptaPaginaComponent` | Secció lazy (`loadChildren`) i protegida |
+| `**` | — | Redirigeix a `/inici` |
 
-Aquest script executa `json-server --watch db/receptes.json --port 3000` i exposa el recurs `http://localhost:3000/receptes`.
+## Ruta protegida
 
-3. **Arrencar el servidor de desenvolupament d'Angular:**
+`/gestio` està protegida amb `authGuard` (`CanActivateFn`). Sense sessió redirigeix a `/login?returnUrl=...`.
 
-```bash
-ng serve
-```
+Credencials: usuari `admin`, contrasenya `receptari`.
 
-Obre el navegador a `http://localhost:4200`.
+## Rendiment
 
-## Arquitectura i funcionalitats (Branca `ra3-serveis`)
+- **OnPush** explícit a la llista i a la targeta (l'estat és en signals).
+- **Llista virtualitzada** del catàleg amb `cdk-virtual-scroll-viewport`.
+- **@defer** als resultats del catàleg: el CDK i la targeta es descarreguen mentre arriben les dades.
+- **Lazy loading** del detall, el login i la gestió, amb `withPreloading(PreloadAllModules)`.
 
-- **Configuració i API (`db/receptes.json`, `src/app/config/api.config.ts`):** Fitxer JSON amb 10 receptes inicials i configuració centralitzada de la URL base i els endpoints.
-- **Models i Adaptador (`src/app/models/`, `src/app/adapters/`, `docs/models.md`):** Separació entre el contracte extern (`ReceptaApi`) i el model intern (`Recepta`), amb normalització de cadenes (`.trim()`), conversions numèriques segures, dates (`Date`), categories tipades i valors per defecte.
-- **Servei HTTP (`src/app/services/receptes-api.service.ts`):** Encapsulació de `HttpClient` amb peticions `GET` i `POST`, gestió reactiva d'estats (`carregant`, `error` i `receptes` mitjançant `signals`), reintent de l'última consulta (`reintentar()`) i cancel·lació de peticions anteriors amb `switchMap`.
-- **Formulari reactiu i historial (`src/app/components/filtres/`, `src/app/validators/cerca.validators.ts`):** Cerca reactiva amb `ReactiveFormsModule` i `FormBuilder`, validador síncron (`termeCercaValidValidator`), validador asíncron contra l'API (`termeExistentApiValidator`), `debounceTime(400)` sobre `valueChanges` i historial persistent a `localStorage` sota la clau `recipe_archive_historial_cerques`.
-- **Creació de receptes (`src/app/components/nova-recepta/`):** Formulari reactiu per desar noves receptes a l'API mitjançant `POST`.
+**Build:** mida inicial de 390,73 kB (101,50 kB transferits). Chunks lazy: `scrolling` (27,83 kB), `gestio-routes` (7,08 kB), `recepta-detall-component` (6,79 kB), `login-component` (5,58 kB) i `recepta-targeta-component` (2,26 kB).
 
-## Execució de les proves unitàries
-
-Per executar la bateria de tests unitaris (adaptador, servei HTTP i components):
-
-```bash
-npm test
-```
-
-## Documentació addicional
-
-- `docs/models.md`: Especificació detallada del contracte de l'API (`ReceptaApi`), el model intern (`Recepta`) i les regles de transformació de l'adaptador.
-
-## Enllaç del repositori
-https://github.com/anrodriguezsanz/ioc-angular-receptari-andrea-rodriguez
+Arquitectura i mapa de carpetes: [`docs/navegacio.md`](docs/navegacio.md).

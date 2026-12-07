@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { Recepta } from '../../models/recepta.model';
 import { EtiquetaCategoriaComponent } from '../etiqueta-categoria/etiqueta-categoria.component';
 
@@ -6,7 +6,8 @@ import { EtiquetaCategoriaComponent } from '../etiqueta-categoria/etiqueta-categ
   selector: 'app-recepta-targeta',
   imports: [EtiquetaCategoriaComponent],
   templateUrl: './recepta-targeta.component.html',
-  styleUrl: './recepta-targeta.component.scss'
+  styleUrl: './recepta-targeta.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ReceptaTargetaComponent {
   @Input({ required: true }) recepta!: Recepta;
